@@ -1,40 +1,17 @@
-# Phase 0: screenshot capture guide
+# Reference images: where they come from
 
-The bot learns to recognise screens from real screenshots taken on a real phone. These screenshots are also the test set for every later phase. Each phase's "check" runs against them before the bot touches the live game.
+Decision (Dec 21): the bot does **not** rely on screenshots taken by the owner. Reference images come from public sources:
 
-**Target:** at least 200 screenshots, from your spare account, at your phone's normal resolution. Don't crop, resize or edit them.
+1. **MIT-licensed bot repos.** Templates already in `app/src/main/assets/templates/` (see `THIRD_PARTY_NOTICES.md`).
+2. **Public labelled datasets** of Clash of Clans screens (for example on Roboflow Universe), used only when their license allows reuse.
+3. **Public screenshots** (wiki pages, patch notes) for screens the sources above miss, used under Supercell's Fan Content Policy.
 
-## How to take them
+## Any screen size
+These images were captured at emulator resolutions (around 860×732 to 1920×1080). On the phone they are matched at
+**several scales** with OpenCV, and every tap position is stored as a fraction of the screen (0..1), not in pixels.
+At startup the bot measures one known element (for example the Attack button), works out the scale for that phone,
+and reuses it from then on.
 
-1. Open Clash of Clans on the spare account.
-2. Take a screenshot with **Power + Volume down**. Don't use a screen-recording app or a third-party screenshot app.
-3. When a screen is listed below, take **several** of it at different moments: different times of day, after scrolling, with and without builders busy.
-4. Send them to me in the project thread, zipped or a few at a time. I'll sort them into `dataset/` in the repo.
-
-If you can, also send one screenshot from a **second phone** with a different screen shape (for example a tall 20:9 phone and an older 16:9 one). It helps the bot work on "most phones".
-
-## What to capture
-
-| Folder | Screen | How many | Notes |
-|---|---|---|---|
-| `village` | Home village, idle | 20 | Zoomed in, zoomed out, scrolled to each corner |
-| `village_collect` | Village with gold/elixir/dark bubbles above collectors | 10 | Wait until collectors show their full bubble |
-| `army` | Army overview (the Army button) | 10 | Empty, half-trained, full camps |
-| `train_troops` | Train Troops tab | 10 | Include the quick-train tab |
-| `train_spells` | Brew Spells tab | 5 | |
-| `attack_menu` | The Attack screen (Find a Match, Practice and so on) | 5 | |
-| `search` | Base found, before you attack (loot shown top left) | **60** | Most important. Press Next many times and screenshot each base. Write nothing; I'll read the loot from the image |
-| `battle` | Mid-attack, troops being dropped | 20 | Include the red no-deploy border showing |
-| `battle_end` | "Return Home" / results screen | 10 | Wins and losses |
-| `clouds` | Searching clouds between bases | 5 | |
-| `popups` | Every popup you meet | 20+ | Daily rewards, Clan Games, season pass, "chief, you've been attacked", update notices, rate-the-game |
-| `connection` | "Another device is connecting", "connection lost", maintenance | any | Only if they happen; don't force them |
-| `avoid_shop` | Shop and gem screens | 10 | The bot must **never** tap these. Open the shop, gem pack offers and any "buy with gems" confirm, but **don't buy anything** |
-| `builder_base` | Builder Base village | 5 | Optional for now |
-| `settings` | In-game Settings | 2 | |
-
-## Also tell me
-
-- Your **Town Hall level** on the test account, and which troops are unlocked.
-- **Phone model and Android version** (Settings → About phone).
-- **Screen resolution** if you know it. If you don't, the screenshots tell me.
+## When a reference is outdated
+Supercell changes the UI in updates. If a template stops matching, the bot stops and logs which one failed, and the
+fix is a new public reference image. It never keeps tapping blind.

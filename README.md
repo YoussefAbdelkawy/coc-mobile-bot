@@ -27,7 +27,7 @@ This project keeps that loop and swaps the PC parts for Android ones:
 
 | Phase | What | Status |
 |---|---|---|
-| 0 | Ground truth: project skeleton, CI, screenshot library | In progress |
+| 0 | Ground truth: project skeleton, CI, reference images from public sources | In progress |
 | 1 | Eyes and hands: bubble, screen capture, taps | |
 | 2 | Know where it is: screen classifier, state machine, collecting | |
 | 3 | Train, search, read loot | |
@@ -43,6 +43,6 @@ The full research and plan: see `docs/`.
 CI builds a debug APK on every push (Actions tab, artifact `coc-bot-debug-apk`).
 Locally: open in Android Studio, or run `./gradlew assembleDebug` with the Android SDK installed.
 
-## Screenshot library
+## Reference images
 
-See [docs/screenshot-guide.md](docs/screenshot-guide.md).
+See [docs/screenshot-guide.md](docs/screenshot-guide.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
