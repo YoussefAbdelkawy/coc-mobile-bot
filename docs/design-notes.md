@@ -24,3 +24,15 @@ Testing starts with one simple profile (Barbarians + Archers), so deploy bugs ar
 ## Safety rules (hard-coded, never configurable)
 - Never tap a gem, shop or purchase button.
 - Stop and notify on any screen it can't classify, instead of guessing.
+
+## Keep working without maintenance (decided Dec 21)
+The owner wants the bot to survive game updates without anyone patching it. Gameplay (loot, collectors,
+the red deploy border, troop drops) barely changes between versions, but button art and popups do.
+So recognition prefers signals that rarely change and falls back in layers:
+
+1. **Text on screen (OCR)** first: "Attack!", "Find a Match", "Next", "Return Home", loot numbers. Words survive restyles.
+2. **Colour and layout rules**: the red border, green confirm buttons, corner positions as fractions of the screen.
+3. **Image templates** last, matched at several scales.
+4. **Self-healing**: when a template stops matching but OCR finds the button, the bot saves the new look and uses it next time.
+5. **Unknown popup**: try the generic closers (X in a corner, "Okay", "Close", back), never anything with a gem or price.
+Only if all of these fail does it stop and notify.
